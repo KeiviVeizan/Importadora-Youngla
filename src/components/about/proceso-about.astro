@@ -54,7 +54,7 @@ const pasos = [
         {
             pasos.map((paso, i) => (
                 <li class:list={["paso", { invertido: i % 2 === 1 }]} data-reveal>
-                    <div class="paso__imagen" style={`background-image:url('${paso.imagen}')`} aria-hidden="true">
+                    <div class="paso__imagen" data-sk-img data-sk-bg={paso.imagen} style={`background-image:url('${paso.imagen}')`} aria-hidden="true">
                         <span class="paso__numero">{String(i + 1).padStart(2, "0")}</span>
                     </div>
                     <div class="paso__texto">

@@ -9,14 +9,14 @@ const { producto, delay = 0 } = Astro.props
     <a href={`/products/${producto.marca}/${producto.genero}/${producto.id}`} aria-label={`Ver más de ${producto.nombre}`}>
         <div class="escenario">
             <PrendaFoto src={producto.imagen.src} alt={producto.imagen.alt} meta={producto.meta} vtName={`prenda-${producto.id}`} />
-            {!producto.disponible && <span class="etiqueta">Agotado</span>}
-            {producto.fotos.length > 1 && <span class="fotos"><Images size="1em" aria-hidden="true" />{producto.fotos.length}</span>}
+            {!producto.disponible && <span class="etiqueta" data-sk>Agotado</span>}
+            {producto.fotos.length > 1 && <span class="fotos" data-sk><Images size="1em" aria-hidden="true" />{producto.fotos.length}</span>}
         </div>
         <div class="datos">
-            <h3>{producto.nombre}</h3>
+            <h3 data-sk>{producto.nombre}</h3>
             <div class="pie">
-                <p class="precio"><small>Precio</small>${producto.precio} USD</p>
-                <span class="ver-mas">{producto.disponible ? "Ver más" : "Ver"} <ArrowRight size="1.1em" aria-hidden="true" /></span>
+                <p class="precio" data-sk><small>Precio</small>${producto.precio} USD</p>
+                <span class="ver-mas" data-sk>Ver más <ArrowRight size="1.1em" aria-hidden="true" /></span>
             </div>
         </div>
     </a>
@@ -124,10 +124,6 @@ const { producto, delay = 0 } = Astro.props
     }
     .ver-mas :global(svg){
         transition: transform .3s var(--ease-out);
-    }
-    .agotado .ver-mas{
-        background: var(--color-gray-bg);
-        color: var(--color-muted);
     }
     a:focus-visible{
         outline: 2px solid var(--color-text-a-hover);

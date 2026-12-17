@@ -73,3 +73,69 @@
         scroll-behavior: auto !important;
     }
 }
+
+/* ===== Skeleton screen =====
+   - html.sk-cargando: mientras carga lo visible, [data-sk] (texto/botones) y [data-sk-img] (imágenes/tarjetas)
+     se pintan como bloques grises con brillo; al terminar todo aparece junto.
+   - .sk-img:not(.sk-ok): imágenes que tardan más (p. ej. más abajo en la página) muestran su propio bloque.
+   Sin JS no se pone ninguna clase, así que el sitio se ve normal. La lógica está en scripts/skeleton.js. */
+:root{
+    --sk-base: #e9e8e3;
+    --sk-shine: #f7f6f3;
+    --sk-texto-base: var(--sk-base);
+    --sk-texto-shine: var(--sk-shine);
+    --sk-radius: .6rem;
+}
+/* Variante oscura (sobre fotos oscuras, como el hero del inicio) */
+[data-sk-oscuro]{
+    --sk-base: #252525;
+    --sk-shine: #3a3a3a;
+    --sk-texto-base: rgb(255 255 255 / .14);
+    --sk-texto-shine: rgb(255 255 255 / .26);
+}
+@keyframes sk-brillo{
+    from{ background-position: 100% 0; }
+    to{ background-position: -100% 0; }
+}
+@keyframes sk-aparece{
+    from{ opacity: .3; }
+    to{ opacity: 1; }
+}
+
+/* Texto y botones */
+html.sk-cargando [data-sk]{
+    width: fit-content;
+    max-width: 100%;
+    border-radius: var(--sk-radius);
+    background: linear-gradient(100deg, var(--sk-texto-base) 35%, var(--sk-texto-shine) 50%, var(--sk-texto-base) 65%) 0 0 / 200% 100% !important;
+    box-shadow: none !important;
+    color: transparent !important;
+    animation: sk-brillo 1.4s linear infinite;
+    pointer-events: none;
+    user-select: none;
+}
+html.sk-cargando [data-sk] *{
+    visibility: hidden;
+}
+
+/* Imágenes y tarjetas: conservan su tamaño y radio, solo cambia el relleno */
+html.sk-cargando [data-sk-img],
+[data-sk-img].sk-img:not(.sk-ok){
+    background: linear-gradient(100deg, var(--sk-base) 35%, var(--sk-shine) 50%, var(--sk-base) 65%) 0 0 / 200% 100% !important;
+    animation: sk-brillo 1.4s linear infinite;
+    pointer-events: none;
+}
+html.sk-cargando [data-sk-img] *,
+[data-sk-img].sk-img:not(.sk-ok) *{
+    visibility: hidden;
+}
+html.sk-cargando [data-sk-img]::before,
+html.sk-cargando [data-sk-img]::after,
+[data-sk-img].sk-img:not(.sk-ok)::before,
+[data-sk-img].sk-img:not(.sk-ok)::after{
+    opacity: 0 !important;
+}
+/* Al terminar la carga inicial, el contenido aparece suavizado de una sola vez */
+html.sk-listo main{
+    animation: sk-aparece .45s var(--ease-out);
+}

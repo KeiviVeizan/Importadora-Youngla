@@ -42,8 +42,8 @@ const fallbackHref = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent
 
         <header class="barra">
             <a class="volver" href={volver} aria-label={`Volver a ${marca.nombre} ${genero.nombre}`}>←</a>
-            <h1>{producto.nombre}</h1>
-            <span class="barra-marca">{marca.nombre} · {genero.nombre}</span>
+            <h1 data-sk>{producto.nombre}</h1>
+            <span class="barra-marca" data-sk>{marca.nombre} · {genero.nombre}</span>
         </header>
 
         <section class="escena" data-carrusel data-fotos={JSON.stringify(producto.fotos)}>
@@ -81,13 +81,13 @@ const fallbackHref = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent
                 producto.tallas.map((t: string) => (
                     <label>
                         <input type="radio" name="talla" value={t} checked={producto.tallas.length === 1} />
-                        <span>{t}</span>
+                        <span data-sk>{t}</span>
                     </label>
                 ))
             }
         </fieldset>
 
-        <div class="precio">
+        <div class="precio" data-sk>
             <span class="usd">$</span><strong>{producto.precio.toFixed(2)}</strong>
             <small>USD</small>
         </div>

@@ -10,7 +10,7 @@ const { src, alt = "", meta = { ancho: 1, alto: 1 }, tope = 0.78, foco = true, v
 // Escala para que la prenda quepa en `tope` (fracción del escenario) tanto de ancho como de alto
 const escala = Math.min(tope / meta.ancho, tope / meta.alto)
 ---
-<div class="pf" data-foco={foco ? "si" : "no"} style={`--esc:${escala.toFixed(4)};--alto:${meta.alto}`}>
+<div class="pf" data-sk-img data-foco={foco ? "si" : "no"} style={`--esc:${escala.toFixed(4)};--alto:${meta.alto}`}>
     <div class="capa" data-prenda>
         <img
             class="foto"
@@ -34,6 +34,7 @@ const escala = Math.min(tope / meta.ancho, tope / meta.alto)
         aspect-ratio: 4 / 5;
         container-type: size;
         border-radius: var(--radius-card);
+        overflow: hidden; /* el lienzo transparente de la foto no debe tapar lo de abajo (botón) */
         background:
             radial-gradient(ellipse 62% 52% at 50% 46%, #fff 0%, #ecebe7 48%, #cfcdc7 100%);
     }
@@ -68,10 +69,16 @@ const escala = Math.min(tope / meta.ancho, tope / meta.alto)
 
     /* Ficha: sin fondo ni recorte; el alto lo da la prenda (la foto está pegada arriba en su lienzo) */
     .pf[data-foco="no"]{
+        overflow: visible;
         aspect-ratio: auto;
         container-type: inline-size;
         background: none;
         border-radius: 0;
+    }
+    /* El skeleton de la ficha (sin fondo propio) usa el mismo radio de las tarjetas */
+    :global(html.sk-cargando) .pf[data-foco="no"],
+    .pf[data-foco="no"].sk-img:not(.sk-ok){
+        border-radius: var(--radius-card);
     }
     .pf[data-foco="no"]::after{
         display: none;

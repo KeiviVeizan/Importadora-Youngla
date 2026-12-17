@@ -5,7 +5,7 @@ const { migas = [], titulo, subtitulo } = Astro.props
 ---
 <section class="products-hero">
     <div data-reveal>
-        <span class="breadcrumb">
+        <span class="breadcrumb" data-sk>
             [{migas.map((m: { nombre: string; href?: string }, i: number) => (
                 <>
                     {i > 0 && " / "}
@@ -13,8 +13,8 @@ const { migas = [], titulo, subtitulo } = Astro.props
                 </>
             ))}]
         </span>
-        <h1>{titulo}</h1>
-        {subtitulo && <p>{subtitulo}</p>}
+        <h1 data-sk>{titulo}</h1>
+        {subtitulo && <p data-sk>{subtitulo}</p>}
     </div>
 </section>
 <style>

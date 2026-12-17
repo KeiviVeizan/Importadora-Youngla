@@ -23,7 +23,7 @@ const bloques = [
     {
         bloques.map((b, i) => (
             <article class:list={["bloque", { invertido: i % 2 === 1 }]}>
-                <div class="bloque__imagen" data-reveal style={`background-image:url('${b.imagen}')`} role="img" aria-label={b.titulo}></div>
+                <div class="bloque__imagen" data-reveal data-sk-img data-sk-bg={b.imagen} style={`background-image:url('${b.imagen}')`} role="img" aria-label={b.titulo}></div>
                 <div class="bloque__texto" data-reveal style="--reveal-delay:100ms">
                     <span class="eyebrow">{b.eyebrow}</span>
                     <h2>{b.titulo}</h2>

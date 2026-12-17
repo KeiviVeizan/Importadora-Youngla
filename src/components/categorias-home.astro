@@ -15,7 +15,7 @@ const categorias = [
         {
             categorias.map((c, i) => (
                 <li class="categoria" data-reveal style={`--reveal-delay:${i * 100}ms`}>
-                    <a href={c.href}>
+                    <a href={c.href} data-sk-img>
                         <img src={c.image} alt={c.alt} width="600" height="800" loading="lazy" decoding="async" />
                         <span class="categoria-info">
                             <span class="categoria-nombre">{c.nombre}</span>
