@@ -38,7 +38,7 @@
     --ease-out: cubic-bezier(.2,.7,.2,1);
 }
 
-/* Transición nativa entre páginas (la prenda "vuela" del perchero a su ficha).
+/* Transición nativa entre páginas (la prenda "vuela" del listado a su ficha).
    Navegadores sin soporte simplemente navegan normal. */
 @view-transition{
     navigation: auto;

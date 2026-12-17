@@ -7,17 +7,17 @@
 // Para agregar un producto, escribe UNA entrada en el arreglo `base` de abajo y lista sus fotos en `imagenes`:
 //
 //   imagenes: [
-//       { src: "camiseta-frente.webp", alt: "Camiseta negra, vista de frente" },   // 1.ª: la que se ve en el perchero
+//       { src: "camiseta-frente.webp", alt: "Camiseta negra, vista de frente" },   // 1.ª: la que se ve en el listado
 //       { src: "camiseta-atras.webp",  alt: "Camiseta negra, vista de espalda" },
 //       { src: "camiseta-logo.webp",   alt: "Detalle del logo" },                  // las que quieras: se recorren con ‹ › en la ficha
 //   ]
 //
 // - `alt` es obligatorio (accesibilidad): describe lo que se ve en la foto.
-// - TODAS las fotos deben venir SIN FONDO (todas cuelgan de la percha). Se ajustan solas (lienzo común + medidas)
+// - TODAS las fotos deben venir SIN FONDO (se muestran centradas sobre un foco gris). Se ajustan solas (lienzo común + medidas)
 //   al correr `astro dev`/`astro build` y se guardan en public/images/productos/_perchero/ (carpeta generada: no la toques).
 //   Si cambias una foto, su `src` o el orden, se vuelven a ajustar solas. Si una queda inclinada, agrega `rotar: -3` (grados).
 //
-// TIPO decide el colgador: "superior" (percha de hombros), "inferior" (percha de pinzas), "accesorio" (sin percha).
+// TIPO: "superior", "inferior" o "accesorio" (informativo; ya no cambia cómo se dibuja la prenda).
 import { existsSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs"
 import path from "node:path"
 import { normalizarPrenda, type Medidas } from "./normalizar-prenda"
@@ -65,7 +65,7 @@ interface ProductoBase {
     tallas: string[]
     disponible: boolean
     descripcion?: string
-    imagenes: ImagenBase[] // la 1.ª es la portada del perchero; vacío = marcador de posición
+    imagenes: ImagenBase[] // la 1.ª es la portada del listado; vacío = marcador de posición
 }
 
 // Lo que usan las páginas (rutas y medidas ya resueltas)
@@ -134,7 +134,7 @@ let metaCambiada = false
 const clavesVigentes = new Set<string>()
 const salidasVigentes = new Set<string>()
 
-// Ajusta la foto n al lienzo del perchero (solo si falta, cambió el original, su nombre o `rotar`) y devuelve su ruta + medidas
+// Ajusta la foto n al lienzo común (solo si falta, cambió el original, su nombre o `rotar`) y devuelve su ruta + medidas
 async function colgar(p: ProductoBase, n: number, img: ImagenBase): Promise<{ foto: Foto; medidas: Medidas } | undefined> {
     const rutaOrigen = `/images/productos/${p.marca}/${img.src}`
     const origen = path.join(PUBLIC, rutaOrigen)

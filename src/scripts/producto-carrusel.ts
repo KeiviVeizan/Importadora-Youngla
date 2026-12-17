@@ -1,4 +1,4 @@
-// Carrusel de fotos de la ficha: todas las fotos cuelgan de la misma percha.
+// Carrusel de fotos de la ficha: todas las fotos comparten el mismo escenario.
 // Flechas ‹ ›, puntos, teclas ← →, y deslizar horizontalmente sobre la prenda.
 interface Foto {
     src: string

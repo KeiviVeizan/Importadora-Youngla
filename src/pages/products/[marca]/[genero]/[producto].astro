@@ -1,6 +1,6 @@
 ---
 import Layout from "../../../../layouts/Layout.astro"
-import PrendaColgada from "../../../../components/products/PrendaColgada.astro"
+import PrendaFoto from "../../../../components/products/PrendaFoto.astro"
 import CajaPedido from "../../../../components/products/CajaPedido.astro"
 import { marcas, generos, productos } from "../../../../data/productos"
 import { CONFIG } from "../../../../scripts/calculadora-config"
@@ -49,13 +49,13 @@ const fallbackHref = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent
         <section class="escena" data-carrusel data-fotos={JSON.stringify(producto.fotos)}>
             <span class="marca-fondo" aria-hidden="true">{marca.nombre}</span>
             <div class="prenda">
-                <PrendaColgada
+                <PrendaFoto
                     data-foto
                     src={producto.imagen.src}
                     alt={producto.imagen.alt}
-                    tipo={producto.tipo}
                     meta={producto.meta}
                     vtName={`prenda-${producto.id}`}
+                    foco={false}
                     loading="eager"
                 />
             </div>

@@ -1,11 +1,11 @@
-// Normaliza la foto de una prenda (WebP/PNG con fondo transparente) para el perchero.
+// Normaliza la foto de una prenda (WebP/PNG con fondo transparente) para el listado y la ficha.
 // Se ejecuta sola desde productos.ts (al arrancar `astro dev` o `astro build`); no hay que correr nada a mano.
 //
 // - Recorta el borde transparente (y rota antes si hace falta enderezar la foto).
 // - Escala la prenda para que quepa en 1000x1400 sin deformarla.
-// - La pega en un lienzo fijo de 1200x1500, ARRIBA y centrada: el punto de anclaje
-//   (cuello o pretina) siempre queda en el borde superior y al centro.
-// - Devuelve el tamaño real de la prenda como fracción del lienzo (lo usa PrendaColgada para dimensionar la percha).
+// - La pega en un lienzo fijo de 1200x1500, ARRIBA y centrada: la prenda siempre
+//   queda en el borde superior y al centro (PrendaFoto la recentra en su escenario).
+// - Devuelve el tamaño real de la prenda como fracción del lienzo (lo usa PrendaFoto para centrarla).
 import sharp from "sharp"
 import { mkdir } from "node:fs/promises"
 import path from "node:path"

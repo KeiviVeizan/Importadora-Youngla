@@ -1,0 +1,89 @@
+---
+// Foto de prenda sin percha: centrada sobre un "foco" gris plomo que la hace resaltar.
+// Sirve para cualquier foto normalizada con `normalizarPrenda` (lienzo 1200x1500, prenda pegada ARRIBA),
+// sea del tipo que sea. Las medidas salen de `meta` (tamaño real de la prenda como fracción del lienzo),
+// así que no hay números a mano por producto.
+//  - foco (tarjetas): la prenda va centrada sobre un fondo gris plomo con luz.
+//  - sin foco (ficha): la prenda se dibuja grande y pegada arriba, directamente sobre el fondo de la página.
+const { src, alt = "", meta = { ancho: 1, alto: 1 }, tope = 0.78, foco = true, vtName, loading = "lazy", ...resto } = Astro.props
+
+// Escala para que la prenda quepa en `tope` (fracción del escenario) tanto de ancho como de alto
+const escala = Math.min(tope / meta.ancho, tope / meta.alto)
+---
+<div class="pf" data-foco={foco ? "si" : "no"} style={`--esc:${escala.toFixed(4)};--alto:${meta.alto}`}>
+    <div class="capa" data-prenda>
+        <img
+            class="foto"
+            src={src}
+            alt={alt}
+            width="1200"
+            height="1500"
+            loading={loading}
+            decoding="async"
+            style={vtName ? `view-transition-name: ${vtName}` : undefined}
+            {...resto}
+        />
+    </div>
+</div>
+<style>
+    /* Escenario con la misma proporción que el lienzo de la foto (4/5) */
+    .pf{
+        --base: calc(50cqh + var(--alto) * var(--esc) * 50cqh); /* y donde termina la prenda */
+        position: relative;
+        width: 100%;
+        aspect-ratio: 4 / 5;
+        container-type: size;
+        border-radius: var(--radius-card);
+        background:
+            radial-gradient(ellipse 62% 52% at 50% 46%, #fff 0%, #ecebe7 48%, #cfcdc7 100%);
+    }
+    /* Sombra del piso, justo bajo la prenda */
+    .pf::after{
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: var(--base);
+        width: calc(var(--esc) * 70%);
+        height: 9cqh;
+        transform: translate(-50%, -35%);
+        background: radial-gradient(ellipse at center, rgba(0, 0, 0, .22), transparent 70%);
+        filter: blur(6px);
+        pointer-events: none;
+    }
+    .capa{
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+    }
+    .foto{
+        position: absolute;
+        left: 50%;
+        top: calc((100cqh - var(--alto) * var(--esc) * 100cqh) / 2);
+        width: calc(var(--esc) * 100%);
+        height: auto;
+        translate: -50% 0;
+        filter: drop-shadow(0 16px 14px rgba(0, 0, 0, .25));
+        transition: transform .5s var(--ease-out), opacity .4s;
+    }
+
+    /* Ficha: sin fondo ni recorte; el alto lo da la prenda (la foto está pegada arriba en su lienzo) */
+    .pf[data-foco="no"]{
+        aspect-ratio: auto;
+        container-type: inline-size;
+        background: none;
+        border-radius: 0;
+    }
+    .pf[data-foco="no"]::after{
+        display: none;
+    }
+    .pf[data-foco="no"] .capa{
+        position: relative;
+        height: calc(var(--alto) * 125cqw + 1.5rem);
+    }
+    .pf[data-foco="no"] .foto{
+        top: 0;
+        left: 0;
+        width: 100%;
+        translate: none;
+    }
+</style>
