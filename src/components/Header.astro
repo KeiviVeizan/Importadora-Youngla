@@ -1,10 +1,14 @@
 ---
 const currentPath = Astro.url.pathname
+const isHome = currentPath === '/'
 ---
 <header>
-    <nav class="menu-nav">
+    <nav class:list={["menu-nav", { light: !isHome }]}>
         <div class="head">
-            <span class="logo">ALTUM</span>
+            <a href="/" class="logo" aria-label="VYNT - Inicio">
+                <span class="logo-letras" aria-hidden="true"></span>
+                <span class="logo-acento" aria-hidden="true"></span>
+            </a>
             <ul>
                 <li><a href="/" class:list={[{active: currentPath === '/'}]}>Inicio</a></li>
                 <li><a href="/about-us" class:list={[{active: currentPath === '/about-us'}]}>Acerca de Nosotros</a></li>
@@ -44,9 +48,41 @@ const currentPath = Astro.url.pathname
             inset 0 1px 1px rgba(255, 255, 255, 0.9),
             inset 0 -1px 1px rgba(255, 255, 255, 0.35);
     }
+    .menu-nav{
+        --logo-color: #fff;
+    }
+    .menu-nav.light,
+    .menu-nav.scrolled{
+        --logo-color: var(--color-text-a-hover);
+    }
     .logo{
         display: none;
-        font-weight: 700;
+        position: relative;
+        height: 1.6rem;
+        aspect-ratio: 1834 / 256;
+    }
+    .logo-letras,
+    .logo-acento{
+        position: absolute;
+        inset: 0;
+        -webkit-mask-size: 100% 100%;
+        mask-size: 100% 100%;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+    }
+    .logo-letras{
+        background-color: var(--logo-color);
+        -webkit-mask-image: url("/images/vynt-logo-letras.webp");
+        mask-image: url("/images/vynt-logo-letras.webp");
+        transition: background-color 0.3s ease;
+    }
+    .logo-acento{
+        background-color: var(--color-button);
+        -webkit-mask-image: url("/images/vynt-logo-acento.webp");
+        mask-image: url("/images/vynt-logo-acento.webp");
+    }
+    .menu-nav .logo:hover .logo-letras{
+        background-color: var(--color-text-a-hover);
     }
 
     .menu-nav ul{
@@ -86,12 +122,15 @@ const currentPath = Astro.url.pathname
             top: 1%;
             justify-content: space-between;
         }
-        .logo{
+        .menu-nav .logo{
             display: block;
+            margin: 0;
+            background: none;
         }
         .head{
             display: flex;
             flex-direction: row;
+            align-items: center;
             justify-content: space-between;
             margin: 0rem 1rem;
         }
